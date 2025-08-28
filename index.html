@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>시야확인</title>
+<style>
+    body {
+        background-color: #F7F7F7;
+        color: black;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 50px;
+    }
+
+    /* 전체 박스 */
+    .box {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        text-align: center;
+        width: 350px;
+        margin: 0 auto;
+    }
+
+    /* 드롭다운 */
+    .dropdown {
+        text-align: left;
+        margin-top: 20px;
+    }
+
+    /* 드롭다운 헤더 (클릭 영역) */
+    .dropdown-header {
+        background-color: #9860FF;         
+        color: white;
+        padding: 12px 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .dropdown-header:hover {
+        background-color: #D0B7FF;
+    }
+
+    /* 드롭다운 내용 */
+    .dropdown-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: #D0B7FF;
+        border-radius: 0 0 8px 8px;
+        overflow-y: auto;
+        transition: max-height 0.4s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .dropdown-content.show {
+        max-height: 400px;
+        transition: max-height 0.4s ease-in;
+    }
+
+    .dropdown-content div {
+        padding: 12px;
+        cursor: pointer;
+        border-top: 1px solid #B04AE7;
+        transition: background-color 0.3s;
+    }
+
+    .dropdown-content div:hover {
+        background-color: #9860FF;
+    }
+
+    /* 화살표 */
+    .arrow {
+        transition: transform 0.3s;
+    }
+    .arrow.up {
+        transform: rotate(180deg);
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>공연장 선택</h1>
+
+    <div class="dropdown">
+        <div class="dropdown-header" onclick="toggleDropdown(this)">
+            좌석시야가 궁금한 극장을 선택하세요 <span class="arrow">▼</span>
+        </div>
+        <div class="dropdown-content">
+            <div onclick="window.open('https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20301030800', '_blank')">KSPO 돔</div>
+            <div onclick="window.open('https://sketchfab.com/models/513365709b764e448172f948148cc7e3/embed?autostart=1', '_blank')">KSPO 돔(3D뷰 이동)</div>
+            <div onclick="window.open('https://www.sisul.or.kr/open_content/skydome/introduce/seat.jsp', '_blank')">고척 스카이돔</div>
+            <div onclick="window.open('https://players.cupix.com/s/coef1TH7.html', '_blank')">고척 스카이돔(3D뷰 이동)</div>
+            <div onclick="window.open('https://booking.ntok.go.kr/VR/index.html', '_blank')">국립극장 해오름극장</div>
+            <div onclick="window.open('https://daeguartscenter.or.kr/content.html?md=47', '_blank')">대구문화예술회관 팔공홀(좌석뷰x)</div>
+            <div onclick="window.open('https://www.dreamtheatre.co.kr/Dream/DreamTheatre/SeatingMap', '_blank')">드림씨어터</div>
+            <div onclick="window.open('https://onna.me/dreamtheatre', '_blank')">드림씨어터(3D뷰 이동)</div>
+            <div onclick="window.open('http://www.d3art.co.kr/')">디큐브 링크아트센터(좌석배치)</div>
+            <div onclick="window.open('https://www.bscc.or.kr/06_intro/?mcode=0406050100', '_blank')">부산문화회관 대극장</div>
+            <div onclick="window.open('https://onna.me/bscc', '_blank')">부산문화회관 대극장(3D뷰 이동)</div>
+            <div onclick="window.open('https://www.bluesquare.kr/pages/intro/fac.php', '_blank')">블루스퀘어 신한카드홀 (좌석뷰x)</div>
+            <div onclick="window.open('https://www.charlottetheater.co.kr/stage/seat_guide.asp', '_blank')">샤롯데씨어터</div>
+            <div onclick="window.open('https://www.sac.or.kr/site/main/content/operaTheater#n', '_blank')">예술의전당 오페라하우스 오페라극장</div>
+            <div onclick="window.open('https://www.uic.or.kr/munsu/main/inc/seat.do', '_blank')">울산문수축구경기장</div>
+            <div onclick="window.open('https://ucac.ulsan.go.kr/content/renInfo/content01-4-1/main.do', '_blank')">울산문화예술회관 대공연장</div>
+            <div onclick="window.open('https://stadium.seoul.go.kr/reserve/jamsil/inside-stadium', '_blank')">잠실실내체육관 (좌석뷰x)</div>
+            <div onclick="window.open('https://www.caci.or.kr/home/display/region/content/JSVFRmpiM1IrckZCdE81blFpeWF6bFBKV1MvOFBsKzRoczRlNy9nOVhtRVA1bz0=', '_blank')">충무아트센터 대극장</div>
+            <div onclick="window.open('https://www.caci.or.kr/vr/1/index.html', '_blank')">충무아트센터 대극장(3D뷰 이동)</div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleDropdown(header) {
+    const content = header.nextElementSibling;
+    const arrow = header.querySelector('.arrow');
+
+    content.classList.toggle('show');
+    arrow.classList.toggle('up');
+}
+</script>
+
+</body>
+</html>
